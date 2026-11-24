@@ -7,7 +7,6 @@
 let
   inherit (config.lib.file) mkOutOfStoreSymlink;
   fishConfig = "${rootPath}/home/shell/fish";
-  batPreview = "${pkgs.bat}/bin/bat --style=numbers --color=always --line-range :100 {}";
   ezaPreview = ''
     ${pkgs.eza}/bin/eza --color=always -T --level=2 --icons auto --git-ignore --git \
     --ignore-glob=.git {}
@@ -136,7 +135,6 @@ in
         "border" = "#798294";
       };
       fileWidget.command = "${pkgs.ripgrep}/bin/rg --hidden --files --no-messages";
-      fileWidget.options = [ "--preview '${batPreview}'" ];
       changeDirWidget.command = "${pkgs.fd}/bin/fd --type directory -H --ignore-file ~/.ignore";
       changeDirWidget.options = [ "--preview '${ezaPreview}'" ];
     };

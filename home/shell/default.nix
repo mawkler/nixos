@@ -2,6 +2,7 @@
   imports = [
     # keep-sorted start
     ./fish
+    ./fzf-preview.nix
     ./lig.nix
     ./zoxide.nix
     ./zsh.nix
