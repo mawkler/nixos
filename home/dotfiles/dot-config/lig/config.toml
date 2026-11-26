@@ -20,4 +20,7 @@ history = false
 [colors]
 # The terminal theme has no background, so use the palette's black
 bg = "0"
+selected_bg = "4"
+# The theme's light text is unreadable on blue
+selected_fg = "0"
 selected_description_fg = "0"
