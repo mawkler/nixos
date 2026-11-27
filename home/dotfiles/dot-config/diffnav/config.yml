@@ -1,6 +1,5 @@
-# Closest match to the delta config in ~/.gitconfig (syntax-theme = TwoDark)
 ui:
-  theme: one_half_dark
-  # Render diffs with the `[delta]` config in ~/.gitconfig. Unreleased, newer than v0.13.1:
-  # https://github.com/dlvhdr/diffnav/pull/160
+  # Render diffs with the `[delta]` config in ~/.gitconfig. Unreleased as of 2026-11-27
   useUserDeltaTheme: true
+  # Fallback theme for now
+  theme: one_half_dark
