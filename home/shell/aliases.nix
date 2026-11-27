@@ -100,7 +100,7 @@ in
   # Cargo
   cb = "cargo build";
   cr = "cargo run";
-  cc = "cargo check";
+  ch = "cargo check";
   ct = "cargo test";
   cl = "cargo clippy";
 
@@ -129,6 +129,7 @@ in
   o = "opencode";
   oc = "opencode --continue";
   ol = "opencode session list";
-  clc = "claude --continue";
-  clr = "claude --resume";
+  c = "claude";
+  cc = "claude --continue";
+  cR = "claude --resume";
 }
