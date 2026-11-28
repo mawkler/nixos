@@ -110,7 +110,16 @@
       connect-timeout = 2;
       # Skip unreachable substituters instead of aborting the build
       fallback = true;
+
     };
+
+    # Only use CPU/disk time that interactive programs don't want
+    daemonCPUSchedPolicy = "idle";
+    daemonIOSchedClass = "idle";
+    # Limit concurrent compilers to avoid memory swapping
+    nix.max-jobs = 2;
+    nix.cores = 6;
+
     extraOptions = # toml
       ''
         warn-dirty = false # Disable `Git tree '...' is dirty` warnings
