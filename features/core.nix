@@ -117,8 +117,8 @@
     daemonCPUSchedPolicy = "idle";
     daemonIOSchedClass = "idle";
     # Limit concurrent compilers to avoid memory swapping
-    nix.max-jobs = 2;
-    nix.cores = 6;
+    settings.max-jobs = 2;
+    settings.cores = 6;
 
     extraOptions = # toml
       ''
