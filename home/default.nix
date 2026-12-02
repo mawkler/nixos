@@ -55,5 +55,11 @@ in
   home.file = mkSymlinks ./dotfiles/home "${dotfiles}/home";
 
   # Minimal version of Neovim (fewer plugins, faster startup time)
-  home.sessionVariables.EDITOR = "nvim --cmd 'lua vim.g.minimal_config = true'";
+  # Wrapped in a script since some programs (e.g. OpenCode and Claude Code)
+  # split $EDITOR on whitespace without respecting quotes
+  home.sessionVariables.EDITOR = pkgs.lib.getExe (
+    pkgs.writeShellScriptBin "nvim-minimal" ''
+      exec nvim --cmd 'lua vim.g.minimal_config = true' "$@"
+    ''
+  );
 }
