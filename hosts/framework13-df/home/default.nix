@@ -67,6 +67,7 @@
     signal-desktop
     sioyek
     spotify
+    sqlfluff
     tmux
     trash-cli
     wl-clipboard
