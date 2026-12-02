@@ -88,8 +88,9 @@
           "showBatteryPercent": true,
           "showBatteryTimeOnlyOnBattery": false,
           "showBatteryPowerCharging": false,
-          "batteryStyle": "outline",
-          "showBatteryPowerDischarging": false
+          "batteryStyle": "solid",
+          "showBatteryPowerDischarging": false,
+          "batteryDirection": "horizontal"
         },
         {
           "id": "controlCenterButton",
@@ -142,7 +143,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "attachToScreenEdge": false,
-      "batteryColorMode": "level",
+      "batteryColorMode": "theme",
       "followInterfaceStyle": false,
       "widgetFollowInterfaceStyle": false,
       "hoverPopouts": true,

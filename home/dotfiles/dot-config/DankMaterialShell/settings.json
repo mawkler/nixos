@@ -693,5 +693,10 @@
     }
   ],
   "motionDuration": 0,
-  "controlCenterColumns": 8
+  "controlCenterColumns": 8,
+  "batteryPopoutColor": "theme",
+  "batteryPopoutCompact": true,
+  "batteryPopoutStyle": "ring",
+  "batteryPopoutDetailsLayout": "compact",
+  "batteryPopoutPowerStyle": "slider"
 }
