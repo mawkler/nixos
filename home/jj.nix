@@ -115,6 +115,9 @@
             ''heads(::to & mutable() & ~description(exact:"") & ~description('TEMPORARY*') & (~empty() | merges()))'';
           "closest_bookmark(to)" = # nix
             "heads(::to & bookmarks())";
+          # The bookmark (or trunk fork point) that the branch of `closest_bookmark(to)` is stacked on
+          "previous_bookmark(to)" = # nix
+            "heads(::closest_bookmark(to)- & (bookmarks() | ::trunk()))";
 
           "stack()" = /* nix */ "stack(@)";
           "stack(x)" = /* nix */ "stack(::x, 2)";

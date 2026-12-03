@@ -71,6 +71,7 @@ in
   jd = "jj diff";
   jdf = "jj diff --from";
   jdt = "jj diff -r 'fork_point(@ | trunk())..@'";
+  jdp = "jj diff -r 'previous_bookmark(@)..@'";
   jD = "jj describe";
   je = "jj edit";
   jr = "jj rebase";
