@@ -18,6 +18,7 @@ in
     ./dux-files.nix
     ./ghostty.nix
     ./jj.nix
+    ./oyui
     ./mimeapps.nix
     ./other.nix
     ./shell

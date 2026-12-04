@@ -1,0 +1,10 @@
+pub fn config() {
+  theme::set("one-dark");
+  // Default is `Gradient(3.0)` which spans 3x the screen width, i.e. barely visible
+  theme::file_change_highlight::set(LineHighlightMode::Gradient(0.2));
+
+  on_mode("file", || {
+    keybind("]", || view::file::nav::next_hunk());
+    keybind("[", || view::file::nav::prev_hunk());
+  });
+}
