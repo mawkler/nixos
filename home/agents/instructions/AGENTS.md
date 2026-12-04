@@ -24,6 +24,8 @@ Don't remove or edit comments unless they're factually incorrect, or you have so
 
 Try to keep the response as short, concise and to the point as possible while. I can always ask follow-up questions if anything is too vague.
 
+When you've completed a task don't list out things that you've done that are obvious. Just say "done", or similar. Only mention non-obvious things that have come up (if any).
+
 When referring to a file, use its full file path from the project root.
 
-When referring to a jujutsu change, make the unique characters bold, just like jj. For example "**yz**xupwzt".
+When referring to a jj change, make the unique characters bold, just like jj does. For example "**yz**xupwzt".
