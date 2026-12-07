@@ -154,7 +154,6 @@ in
               moved="$(jj log -r "present($base) ~ ::@" -T '"n"' --no-graph)"
               [[ -n "$moved" ]] && jj rebase -d "$base" --skip-emptied
             done
-            jj log -r 'stack()'
           '';
 
           push = exec /* sh */ ''
