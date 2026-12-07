@@ -35,7 +35,7 @@
     jaunte.url = "github:mawkler/jaunte";
     jaunte.inputs.nixpkgs.follows = "nixpkgs";
 
-    lig.url = "git+file:///home/melker/code/lig?ref=highlight-icon";
+    lig.url = "github:KevenGoncalves/lig";
     lig.inputs.nixpkgs.follows = "nixpkgs";
 
     nix-servant.url = "github:mawkler/nix-servant";

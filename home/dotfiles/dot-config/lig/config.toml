@@ -4,7 +4,7 @@ border = "none"
 density = "compact"
 min_width = 80
 height = "50%"
-highlight_icon = false
+# highlight_icon = false
 
 [keys]
 accept = ["ctrl-i"]
