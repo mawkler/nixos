@@ -1,5 +1,21 @@
 # I put `nix` as language for the revsets because tree-sttier doesn't have a parser for them (yet)
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
+let
+  # TODO: 2026-12-08 remove workaround once 0.6.0 is in nixpkgs
+  #
+  # workaround: built from the pinned flake input rather than nixpkgs' 0.5.4, which
+  # appends a `weave explain` hint line to conflicted files that jj then keeps in
+  # the resolved file (0.6.0 moved it onto the conflict marker). Once nixpkgs
+  # has >= 0.6.0, drop this and the `weave` input, and use `pkgs.weave`
+  weave = pkgs.weave.overrideAttrs {
+    inherit ((pkgs.lib.importTOML "${inputs.weave}/crates/weave-cli/Cargo.toml").package) version;
+    src = inputs.weave;
+    cargoDeps = pkgs.rustPlatform.importCargoLock { lockFile = "${inputs.weave}/Cargo.lock"; };
+    # Two of its tests run `git commit`, which fails without a git identity
+    # in the build sandbox
+    doCheck = false;
+  };
+in
 {
   programs.jujutsu = {
     enable = true;
@@ -15,7 +31,8 @@
         };
         ui = {
           default-command = "status";
-          merge-editor = "codediff";
+          # Conflicts that weave can't resolve are left for `jj resolve --tool codediff`
+          merge-editor = "weave";
           diff-formatter = "delta";
           diff-instructions = false; # Don't include a virtual `JJ-INSTRUCTIONS` file in diff
           # Default value minus `-X`
@@ -94,6 +111,15 @@
               "$right"
               "$output"
             ];
+          };
+          # Entity-level (function, class, etc.) semantic merge.
+          # https://github.com/Ataraxy-Labs/weave#jujutsu-jj
+          weave = {
+            program = "weave-driver";
+            merge-args = cmd "$base $left $right -o $output -l $marker_length -p $path";
+            merge-conflict-exit-codes = [ 1 ];
+            merge-tool-edits-conflict-markers = true;
+            conflict-marker-style = "git";
           };
         };
         revsets = {
@@ -175,5 +201,6 @@
     lazyjj
     jjui
     diffnav
+    weave
   ];
 }

@@ -44,6 +44,10 @@
     hyprexpo.url = "github:sandwichfarm/hyprexpo";
     hyprexpo.flake = false;
 
+    # Not used as a flake, so that it's built with nixpkgs' recipe (see `home/jj.nix`)
+    weave.url = "github:Ataraxy-Labs/weave/v0.7.1";
+    weave.flake = false;
+
     dux.url = "github:duxlabs-dev/dux-shell";
     dux.inputs.nixpkgs.follows = "nixpkgs";
 

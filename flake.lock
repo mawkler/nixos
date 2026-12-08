@@ -775,6 +775,7 @@
         "skills": "skills",
         "stylix": "stylix",
         "vicinae-extensions": "vicinae-extensions",
+        "weave": "weave",
         "zen-browser": "zen-browser"
       }
     },
@@ -1015,6 +1016,23 @@
       "original": {
         "owner": "vicinaehq",
         "repo": "extensions",
+        "type": "github"
+      }
+    },
+    "weave": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793660475,
+        "narHash": "sha256-zxW4uDjZsL7a6jxbNOIuy1XWGZP/oEZ0Z2k0xYBxRvE=",
+        "owner": "Ataraxy-Labs",
+        "repo": "weave",
+        "rev": "527ccb37a951bc114e6988318ad0774771c6d58f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Ataraxy-Labs",
+        "ref": "v0.7.1",
+        "repo": "weave",
         "type": "github"
       }
     },
