@@ -20,6 +20,21 @@ let
       done
     '';
   };
+
+  # Copy of /usr/share/applications/slack.desktop, with `--ozone-platform=x11` added
+  slack-desktop = ''
+    [Desktop Entry]
+    Name=Slack
+    StartupWMClass=Slack
+    Comment=Slack Desktop
+    GenericName=Slack Client for Linux
+    Exec=/usr/bin/slack --ozone-platform=x11 %U
+    Icon=/usr/share/pixmaps/slack.png
+    Type=Application
+    StartupNotify=true
+    Categories=GNOME;GTK;Network;InstantMessaging;
+    MimeType=x-scheme-handler/slack;
+  '';
 in
 {
   # GNOME starts this target together with Xwayland, and stops it when Xwayland exits
@@ -45,4 +60,9 @@ in
       ''
     ))
   ];
+
+  # Same for Slack, but it's installed with apt and its desktop entry runs it by absolute path, so
+  # that entry is overridden instead, both for the launcher and for autostart
+  xdg.dataFile."applications/slack.desktop".text = slack-desktop;
+  xdg.configFile."autostart/slack.desktop".text = slack-desktop;
 }
