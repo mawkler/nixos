@@ -15,6 +15,17 @@ let
     # in the build sandbox
     doCheck = false;
   };
+
+  # diffnav's keys aren't configurable, so patch in `]`/`[` as aliases of `n`/`N`
+  # (next/prev file, or next/prev match while searching)
+  diffnav = pkgs.diffnav.overrideAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace pkg/ui/keys.go \
+        --replace-fail 'key.WithKeys("n"),' 'key.WithKeys("n", "]"),' \
+        --replace-fail 'key.WithKeys("p", "N"),' 'key.WithKeys("p", "N", "["),' \
+        --replace-fail 'key.WithKeys("N"),' 'key.WithKeys("N", "["),'
+    '';
+  });
 in
 {
   programs.jujutsu = {
