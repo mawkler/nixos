@@ -100,6 +100,16 @@ function setup(config)
     desc = "undo",
   })
 
+  -- Operation modes don't fall back to `revisions`, so each needs binding;
+  -- these are the scopes that bind pgup/pgdown to revisions.page_* by default
+  for _, scope in ipairs({
+    "revisions", "revisions.rebase", "revisions.squash", "revisions.revert",
+    "revisions.duplicate", "revisions.abandon", "revisions.absorb", "revisions.set_parents",
+    "revisions.diff_range", "revisions.new_between", "revisions.bookmark_target",
+  }) do
+    config.bind({ key = "ctrl+f", action = "revisions.page_down", scope = scope, desc = "page down" })
+    config.bind({ key = "ctrl+b", action = "revisions.page_up", scope = scope, desc = "page up" })
+  end
   -- Swap the inline describe defaults so that enter accepts and alt+enter
   -- inserts a new line
   config.bind({
