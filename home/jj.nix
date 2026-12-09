@@ -133,6 +133,7 @@ in
             conflict-marker-style = "git";
           };
         };
+        snapshot.auto-update-stale = true;
         revsets = {
           bookmark-advance-to = "closest_pushable(@)";
         };
