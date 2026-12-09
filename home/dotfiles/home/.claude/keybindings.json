@@ -7,6 +7,13 @@
       "bindings": {
         "alt+e": "chat:externalEditor"
       }
+    },
+    {
+      "context": "Scroll",
+      "bindings": {
+        "ctrl+u": "scroll:halfPageUp",
+        "ctrl+d": "scroll:halfPageDown"
+      }
     }
   ]
 }
