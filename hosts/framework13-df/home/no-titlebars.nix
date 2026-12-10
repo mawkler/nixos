@@ -14,6 +14,11 @@ let
       xprop -root -spy _NET_CLIENT_LIST | while read -r line; do
         mapfile -t wids < <(grep -o '0x[0-9a-f]\+' <<<"$line")
         for wid in "''${wids[@]}"; do
+          # Mutter rewrites the client list whenever the hint is set, even to the same value, so
+          # setting it unconditionally would retrigger this loop forever
+          hints=$(xprop -id "$wid" -f _MOTIF_WM_HINTS 32c _MOTIF_WM_HINTS 2>/dev/null || true)
+          [[ $hints == *"= 2, 0, 0, 0, 0" ]] && continue
+
           # The window may already be gone
           xprop -id "$wid" -f _MOTIF_WM_HINTS 32c -set _MOTIF_WM_HINTS "2, 0, 0, 0, 0" 2>/dev/null || true
         done
