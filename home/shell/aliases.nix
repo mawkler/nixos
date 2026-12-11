@@ -1,30 +1,17 @@
 { rootPath, ... }:
-let
-  iconPath = "${rootPath}/assets/nix.svg";
-  notifyDone = "notify-send --icon ${iconPath} NixOS Done";
-  hms = "nh home switch";
-  updateNeovim = "--update-input neovim";
-  nhOs = cmd: "sudo true && nh os ${cmd} ${updateNeovim} && ${hms} || ${notifyDone}";
-in
 {
-  # NixOS/home-manager
+  # NixOS/home-manager (`os` is defined in ./os.nix)
   n = "nh";
-  nos = nhOs "switch";
-  noS = "sudo true && nh os switch ${updateNeovim}";
-  # Fish only. `nh-recap` (defined in ./fish) re-prints both diffs at the end
-  nou = "sudo true && set nh_before (readlink -f /run/current-system ~/.local/state/nix/profiles/home-manager) && time begin nh os switch --update && ${hms} || ${notifyDone}; end; nh-recap $nh_before";
-  not = nhOs "test";
-  nob = "nh os build || ${notifyDone}";
-  hms = "${hms} || ${notifyDone}";
+  nos = "os switch";
+  noS = "os switch --no-home";
+  nou = "os update";
+  not = "os test";
+  nob = "os build";
+  hms = "os home";
   hm = "home-manager --flake ${rootPath}";
   nr = "nix run nixpkgs#";
   ns = "nix-search";
-  noc =
-    let
-      dmsSettings = "home/dotfiles/dot-config/DankMaterialShell/settings.json";
-    in
-    # DankMaterialShell keeps adding new settings on updates
-    ''prettier --write ${dmsSettings} && jj commit ${dmsSettings} flake.lock  -m "Update"'';
+  noc = "os commit";
 
   # Git
   g = "git";

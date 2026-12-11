@@ -21,12 +21,14 @@ overlays/                # pkgs.stable overlay + 3rd-party overlays
 
 ## Commands
 
-| Task                 | Command                 |
-| -------------------- | ----------------------- |
-| Rebuild system       | `nh os switch`          |
-| Rebuild home-manager | `nh home switch`        |
-| Update               | `nh os switch --update` |
-| Garbage collect      | `nh clean all`          |
+| Task                          | Command        |
+| ----------------------------- | -------------- |
+| Rebuild system + home-manager | `os switch`    |
+| Rebuild home-manager          | `os home`      |
+| Update                        | `os update`    |
+| Garbage collect               | `nh clean all` |
+
+`os` wraps nh and tack, and is defined in `home/shell/os.nix` (see `os --help`)
 
 The flake lives at `~/.config/nixos`
 

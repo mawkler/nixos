@@ -4,6 +4,7 @@
     ./fish
     ./fzf-preview.nix
     ./lig.nix
+    ./os.nix
     ./zoxide.nix
     ./zsh.nix
     # keep-sorted end
