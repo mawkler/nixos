@@ -149,3 +149,9 @@ type = "fetch"
 [inputs.ponytail]
 url = "github:DietrichGebert/ponytail"
 type = "fetch"
+
+# Only for its agent skill, the package is from nixpkgs
+[inputs.tuicr]
+url = "github:agavra/tuicr"
+type = "fetch"
+tag = "v{version}"

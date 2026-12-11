@@ -15,10 +15,15 @@
       path = inputs.ponytail;
       subdir = "skills";
     };
+    sources.tuicr = {
+      path = inputs.tuicr;
+      subdir = "skills";
+    };
     sources.personal-preferences.path = ./agents/skills;
     skills.enable = [
       "neovim"
       "nix"
+      "tuicr"
     ];
     skills.enableAll = [
       "ponytail"

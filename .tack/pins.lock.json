@@ -19,6 +19,7 @@
     "rust-skills": "github:actionbook/rust-skills",
     "skills": "github:mawkler/agent-skills",
     "stylix": "github:nix-community/stylix",
+    "tuicr": "github:agavra/tuicr",
     "vicinae-extensions": "github:vicinaehq/extensions",
     "weave": "github:Ataraxy-Labs/weave/v0.7.1",
     "zen-browser": "github:0xc000022070/zen-browser-flake"
@@ -211,6 +212,21 @@
     "narHash": "sha256-36R2EmHGmBeV716Au00MlA5Jwnf3nPrmLb2u4BNghdQ=",
     "lastModified": 1796772142,
     "public": true
+  },
+  "tuicr": {
+    "type": "github",
+    "owner": "agavra",
+    "repo": "tuicr",
+    "rev": "502c435dbd1f4d4814e580eb476dad19f478cd70",
+    "narHash": "sha256-NmQGLpZrwaI0jEz6Nj7y7E5bLfM6cXVS2ASM+p3Iusw=",
+    "lastModified": 1795438465,
+    "archive": {
+      "hash": "sha256-jOVln2YoYI3O+cjrmWZKL3t53RnwhEfJXuvMmajJvCc=",
+      "outHash": "sha256-/MEV9sM31ONdV2m8WIYfeiaxy1roF3pnWneFjDDMol4="
+    },
+    "public": true,
+    "tag": "v0.30.0",
+    "version": "0.30.0"
   },
   "vicinae-extensions": {
     "type": "github",
