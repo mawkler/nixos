@@ -1,0 +1,3 @@
+theme = "onedark"
+# Updates come from nixpkgs
+no_update_check = true

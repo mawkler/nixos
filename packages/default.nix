@@ -160,6 +160,7 @@ in
     tokei
     trash-cli
     tree
+    tuicr
     typst
     unp
     unzip
