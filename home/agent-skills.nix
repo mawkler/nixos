@@ -8,11 +8,11 @@
     targets.claude.enable = true;
 
     sources.skills = {
-      input = "skills";
+      path = inputs.skills;
       subdir = "skills";
     };
     sources.ponytail = {
-      input = "ponytail";
+      path = inputs.ponytail;
       subdir = "skills";
     };
     sources.personal-preferences.path = ./agents/skills;

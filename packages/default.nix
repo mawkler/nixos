@@ -40,6 +40,8 @@ in
       flake = rootPath;
     };
 
+    tack.enable = true;
+
     nix-index-database.comma.enable = true;
 
     kdeconnect.enable = true;

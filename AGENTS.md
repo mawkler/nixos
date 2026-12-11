@@ -4,6 +4,7 @@
 
 ```
 flake.nix                # Entry point, defines system + home-manager configs
+.tack/                   # Input pins (tack): pins.toml, pins.lock.json
 features/                # Various features like SSH, GPU, CachyOS kernel, etc.
   core.nix               # Core features shared by all systems
 packages/                # System-level packages, LSPs, formatters, programs
@@ -35,6 +36,8 @@ Home-manager target format: `${username}@${hostname}` (e.g. `melker@thinkpad-nix
 
 - **`nixpkgs-unstable`** is default; **`nixpkgs-stable` (25.05)** available as `pkgs.stable`
 - **System uses `nh`** (nix helper) instead of raw `nixos-rebuild` / `home-manager`
+- **Inputs are pinned with [tack](https://docs.manic.systems/tack)** in `.tack/pins.toml`, locked in `.tack/pins.lock.json` (`tack update [pin]`, which needs `GH_TOKEN` to avoid GitHub's rate limit). `neovim` is the only flake input, since it's a local path
+  - Non-flake pins (`type = "fetch"`) are plain store paths, not attrsets like `flake = false` inputs, so use `inputs.<name>` and not `inputs.<name>.outPath`
 - **Dotfiles** are symlinked via `mkSymlinks` out-of-store like so:
   - `~/` -> `./home/dotfiles/home/`
   - `~/.config/` -> `./home/dotfiles/dot-config/`
