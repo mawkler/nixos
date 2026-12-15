@@ -33,6 +33,12 @@ toggle_sidebar = "prefix+`"
 zoom = "prefix+f"
 # keep-sorted end
 
+# Navigate mode: j/k move between workspaces, ctrl+j/k between panes
+navigate_pane_down = "ctrl+j"
+navigate_pane_up = "ctrl+k"
+navigate_workspace_down = ["j", "down"]
+navigate_workspace_up = ["k", "up"]
+
 [[keys.command]]
 key = "prefix+H"
 type = "shell"
