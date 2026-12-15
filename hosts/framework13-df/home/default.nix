@@ -71,6 +71,7 @@
     sqlfluff
     tmux
     trash-cli
+    tuicr
     wl-clipboard
     zed-editor
     # keep-sorted end
