@@ -1,5 +1,6 @@
 [preview]
 show_at_start = true
+width_percentage = 60.0
 
 [ui]
 auto_refresh_interval = 1
