@@ -561,7 +561,7 @@
     }
   },
   "frameMode": "separate",
-  "configVersion": 50,
+  "configVersion": 51,
   "lockScreenWidgetInstances": [
     {
       "id": "lock_clock",
@@ -694,9 +694,6 @@
   ],
   "motionDuration": 0,
   "controlCenterColumns": 8,
-  "batteryPopoutColor": "theme",
-  "batteryPopoutCompact": true,
   "batteryPopoutStyle": "ring",
-  "batteryPopoutDetailsLayout": "compact",
-  "batteryPopoutPowerStyle": "slider"
+  "batteryPopoutPowerStyle": "circle"
 }
