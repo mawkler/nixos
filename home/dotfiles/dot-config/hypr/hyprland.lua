@@ -78,6 +78,9 @@ open_on_workspace("com.mitchellh.ghostty", "3")
 open_on_workspace("Spotify", "4")
 open_on_workspace("beepertexts", "5")
 
+-- Bitwarden browser extension popouts (e.g. sign-in), matched by its permanent Web Store extension ID
+hl.window_rule({ match = { class = ".*nngceckbapebfimnlniiiahkandclblb.*" }, float = true })
+
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
