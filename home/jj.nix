@@ -184,6 +184,14 @@ in
             jj bookmark track 'glob:*' --remote 'origin' # only track origin branches, not upstream or others
           '';
 
+          clone = exec /* sh */ ''
+            git clone "$@" || exit
+            # The last argument is either the target directory or the URL
+            dir="''${@: -1}"
+            [ -d "$dir/.git" ] || dir="$(basename "$dir" .git)"
+            cd "$dir" && jj init
+          '';
+
           z = exec /* sh */ ''
             if [ "x$1" = "x" ]; then
               jj bookmark list
