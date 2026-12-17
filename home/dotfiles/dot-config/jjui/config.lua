@@ -66,7 +66,8 @@ function setup(config)
     if #files == 0 then
       local file = context.file()
       if not file then
-        error("no file selected")
+        flash("No file selected")
+        return
       end
       files = { file }
     end
@@ -80,6 +81,26 @@ function setup(config)
     jjui.builtin.revisions.details.cancel()
     jjui.builtin.revisions.refresh()
   end, { key = "s", scope = "revisions.details", desc = "split (no editor)" })
+
+  -- In the file details view, open the file under the cursor in $EDITOR. Note
+  -- that this edits the file in the working copy, not in the selected revision
+  config.action("details_edit_file", function()
+    local file = context.file()
+    if not file then
+      flash("No file selected")
+      return
+    end
+
+    -- File paths are relative to the repo root, which might not be the cwd
+    local root, err = jj("root")
+    if err then
+      flash({ text = err, error = true })
+      return
+    end
+    local path = root:gsub("%s+$", "") .. "/" .. file
+
+    exec_shell((os.getenv("EDITOR") or "vim") .. " '" .. path:gsub("'", "'\\''") .. "'")
+  end, { key = "e", scope = "revisions.details", desc = "edit file" })
 
   -- In the file details view, abandon only the checked files (or the file under
   -- the cursor). Restoring the files from the parent is the same as abandoning
