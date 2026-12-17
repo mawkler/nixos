@@ -55,6 +55,8 @@ in
   # Symlink every file in `./dotfiles/home/` to `~/`
   home.file = mkSymlinks ./dotfiles/home "${dotfiles}/home";
 
+  home.sessionVariables.CLAUDE_CODE_NO_FLICKER = "1";
+
   # Minimal version of Neovim (fewer plugins, faster startup time)
   # Wrapped in a script since some programs (e.g. OpenCode and Claude Code)
   # split $EDITOR on whitespace without respecting quotes
