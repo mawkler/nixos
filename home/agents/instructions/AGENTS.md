@@ -16,6 +16,8 @@ Each time that you're about to make changes to the file system and the repositor
 
 If you're asked to create a GitHub issue or pull request, use something like `gh {issue,pr} create --web --title "<title>" --body "<body>"` so that it's not actually submitted and I can review it in my web browser. All claims about version numbers, code snippets, etc. should be validated by executing their code/commands when possible. If not, state that they have not been verified.
 
+If it's not a bigger change, do it in a jj workspace. Prefer reusing workspace than creating new ones, but don't reuse workspaces that have work in progress, i.e. unpushed changes.
+
 ## General
 
 Don't remove or edit comments unless they're factually incorrect, or you have some other good reason to do so.
