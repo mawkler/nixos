@@ -8,6 +8,7 @@
 }:
 {
   imports = [
+    ./jaunte.nix
     # ./nix-servant.nix
     ./no-titlebars.nix
     ./sccache.nix
