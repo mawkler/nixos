@@ -11,8 +11,8 @@
     {
       "context": "Scroll",
       "bindings": {
-        "ctrl+u": "scroll:halfPageUp",
-        "ctrl+d": "scroll:halfPageDown"
+        "ctrl+b": "scroll:halfPageUp",
+        "ctrl+f": "scroll:halfPageDown"
       }
     }
   ]
