@@ -46,3 +46,7 @@ Home-manager target format: `${username}@${hostname}` (e.g. `melker@thinkpad-nix
 
 - Desktop shell: [DankMaterialShell](https://danklinux.com/docs)
 - Compositor: [Hyprland](https://wiki.hypr.land/Configuring/). Note that I'm using a newer Hyprland version (0.55+) which means that its configuration language is Lua instead of the old Hyprlang.
+
+## Instructions
+
+- If I ask for a feature that's not possible without patching a package, don't implement the patch without asking me first
