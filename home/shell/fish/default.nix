@@ -42,6 +42,7 @@ in
       };
       functions = {
         open = "xdg-open &>/dev/null $argv & disown";
+        ripdrag = "command ripdrag $argv &>/dev/null & disown";
         # Re-print the NixOS and home-manager diffs against the closures passed
         # as arguments, so the system's diff doesn't get buried by home-manager's
         nh-recap = {
