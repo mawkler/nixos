@@ -1,22 +1,29 @@
--- Shrink the preview so that the revisions pane is at least `left_min_cols`
--- wide and the preview at most `right_max_cols` wide.
+-- Shrink the preview so that the log is at least
+-- `min_log_width` columns wide and the preview at most
+-- `max_preview_width` columns wide. Terminals narrower than
+-- `min_terminal_width` are left alone, since the same percentage is used for
+-- the height when the preview is at the bottom (`P`) and it would get too short.
 -- This is only evaluated at startup since jjui has no resize hook
-local function limit_preview_width(config, left_min_cols, right_max_cols)
+local function limit_preview_width(config, limits)
   local tty = io.popen("stty size < /dev/tty 2>/dev/null")
   local cols = tty and tonumber((tty:read("*a") or ""):match("%d+%s+(%d+)"))
   if tty then tty:close() end
-  if not cols then
+  if not cols or cols < limits.min_terminal_width then
     return
   end
 
   -- + 1 since the pane separator takes up one of the columns
-  local left_min = math.floor(100 - (left_min_cols + 1) * 100 / cols)
-  local right_max = math.floor(right_max_cols * 100 / cols)
-  config.preview.width_percentage = math.min(config.preview.width_percentage, left_min, right_max)
+  local max_for_log = math.floor(100 - (limits.min_log_width + 1) * 100 / cols)
+  local max_for_preview = math.floor(limits.max_preview_width * 100 / cols)
+  config.preview.width_percentage = math.min(config.preview.width_percentage, max_for_log, max_for_preview)
 end
 
 function setup(config)
-  limit_preview_width(config, 70, 100)
+  limit_preview_width(config, {
+    min_terminal_width = 150,
+    min_log_width = 70,
+    max_preview_width = 100,
+  })
 
   config.action("copy-change-id", function()
     local id = context.change_id()
