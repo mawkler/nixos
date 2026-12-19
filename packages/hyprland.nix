@@ -17,6 +17,10 @@
     defaultSession = "hyprland-uwsm";
   };
 
+  # Secret Service provider for apps like Anytype. Unlocked with the login
+  # password via the `login` PAM stack, which greetd's stack includes
+  services.gnome.gnome-keyring.enable = true;
+
   # Optional, hint electron apps to use wayland (from Hyprland's docs)
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
