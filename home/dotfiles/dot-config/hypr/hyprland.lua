@@ -41,9 +41,21 @@ end
 
 laptop_monitor(lid_closed())
 
--- Lid switch (`hyprctl keyword` doesn't work with the Lua config)
+local function docked()
+    for _, monitor in ipairs(hl.get_monitors()) do
+        if monitor.name ~= "eDP-1" then return true end
+    end
+    return false
+end
+
+-- The panel is only turned off when docked, since otherwise closing the lid
+-- suspends anyway. Turning off the only monitor makes Hyprland add a
+-- temporary FALLBACK output, and removing it on wake can kill clients, like
+-- DMS's lock screen and Xwayland (hyprwm/Hyprland#15635)
 hl.bind("switch:off:Lid Switch", function() laptop_monitor(false) end, { locked = true })
-hl.bind("switch:on:Lid Switch", function() laptop_monitor(true) end, { locked = true })
+hl.bind("switch:on:Lid Switch", function()
+    if docked() then laptop_monitor(true) end
+end, { locked = true })
 
 hl.monitor({
     output   = "HDMI-A-2",
@@ -177,12 +189,16 @@ hl.config({
         explicit_column_widths = "0.5, 0.667, 0.333",
     },
     misc = {
-        force_default_wallpaper = 0,
-        disable_hyprland_logo   = true,
-        focus_on_activate       = true,
-        -- The lid binds re-add eDP-1 on wake, and DMS needs >1s (the default) to
-        -- put its lock surface on it, so Hyprland briefly shows "lockscreen app died"
-        lockdead_screen_delay   = 5000,
+        force_default_wallpaper    = 0,
+        disable_hyprland_logo      = true,
+        focus_on_activate          = true,
+        -- When docked, the lid binds re-add eDP-1 on wake, and DMS needs >1s (the
+        -- default) to put its lock surface on it, so Hyprland briefly shows
+        -- "lockscreen app died". Only hides it within 5s (awake time) of locking
+        lockdead_screen_delay      = 5000,
+        -- If DMS dies while locked, let it take the lock back when systemd
+        -- restarts it, instead of being stuck on "lockscreen app died"
+        allow_session_lock_restore = true,
     },
 })
 
