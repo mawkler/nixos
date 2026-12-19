@@ -111,6 +111,9 @@
       # Skip unreachable substituters instead of aborting the build
       fallback = true;
 
+      # DMS/Dux binary cache
+      extra-substituters = [ "https://nix-cache.duxlabs.dev" ];
+      extra-trusted-public-keys = [ "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0=" ];
     };
 
     # Only use CPU/disk time that interactive programs don't want
