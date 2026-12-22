@@ -405,6 +405,29 @@
         "type": "gitlab"
       }
     },
+    "hex": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797952648,
+        "narHash": "sha256-7mu6XhvHlFD02xLgqeFI531bWcejtlXMAmF6TqV71o8=",
+        "owner": "anomalyco",
+        "repo": "hex",
+        "rev": "a2a74d91211afbbd7ec140d980aa891ef7dfc5c3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "hex",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -572,8 +595,8 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797871225,
-        "narHash": "sha256-wJGxTuV9zS2MaIgrzUAe3fSP3wGIJ/7qa+P+UaF0SrI=",
+        "lastModified": 1797963551,
+        "narHash": "sha256-rleMNHu/TI7pgP+RqtyFp6eRrLzeCS79Wbpje+0amy0=",
         "path": "/home/melker/.config/nvim",
         "type": "path"
       },
@@ -759,6 +782,7 @@
         "dms-plugin-registry": "dms-plugin-registry",
         "dux": "dux",
         "dux-files": "dux-files",
+        "hex": "hex",
         "home-manager": "home-manager_2",
         "hyprexpo": "hyprexpo",
         "jaunte": "jaunte",

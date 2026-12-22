@@ -19,6 +19,9 @@ bind("SUPER + SUPER_L", cmd("vicinae toggle"), { release = true })
 bind_super("V", vicinae("/clipboard/history"))
 bind_super("period", vicinae("/core/search-emojis"))
 
+-- Hex dictation (see `home/hex.nix`)
+bind_super("apostrophe", hl.dsp.global("anomaly.hex:dictation"))
+
 -- Screenshots
 bind("CTRL + PRINT", cmd("hyprshot --clipboard-only --mode active --mode output"))
 bind("SHIFT + PRINT", cmd("hyprshot --clipboard-only --mode window"))

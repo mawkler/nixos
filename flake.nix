@@ -40,6 +40,11 @@
 
     nix-servant.url = "github:mawkler/nix-servant";
 
+    # Follows nixpkgs so that it has the same glibc as the graphics drivers
+    hex.url = "github:anomalyco/hex";
+    hex.inputs.nixpkgs.follows = "nixpkgs";
+    hex.inputs.home-manager.follows = "home-manager";
+
     # Not used as a flake, so that it's built against nixpkgs' Hyprland
     hyprexpo.url = "github:sandwichfarm/hyprexpo";
     hyprexpo.flake = false;
@@ -146,6 +151,7 @@
               modules = [
                 ./home
                 ./home/dux
+                ./home/hex.nix
                 ./home/vicinae.nix
               ];
             }
@@ -157,6 +163,7 @@
               modules = [
                 ./home
                 ./home/dux
+                ./home/hex.nix
                 ./home/vicinae.nix
               ];
             }
