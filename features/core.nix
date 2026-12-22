@@ -97,6 +97,12 @@
   # To be able to see disks in file explorers
   services.gvfs.enable = true;
 
+  # Kill the biggest process before running out of memory freezes the system
+  services.earlyoom = {
+    enable = true;
+    enableNotifications = true;
+  };
+
   # Nix
   nix = {
     settings = {
