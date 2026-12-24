@@ -87,13 +87,6 @@
       Defaults timestamp_timeout=60 # Re-ask for password after an hour
     '';
 
-  # Display  manager
-  services.displayManager = {
-    # Enable automatic login for the user.
-    autoLogin.enable = true;
-    autoLogin.user = "melker";
-  };
-
   # To be able to see disks in file explorers
   services.gvfs.enable = true;
 
