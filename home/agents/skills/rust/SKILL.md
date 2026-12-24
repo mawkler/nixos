@@ -41,3 +41,7 @@ let foo: Vec<_> = iter.collect::<Vec<_>>();
 ```rust
 let foo = iter.collect::<Vec<_>>();
 ```
+
+## Building
+
+Before finishing a prompt and getting back to me, do `carbo build` so that it's already compiled when I get back.
