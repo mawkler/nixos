@@ -562,7 +562,7 @@
     }
   },
   "frameMode": "separate",
-  "configVersion": 53,
+  "configVersion": 54,
   "lockScreenWidgetInstances": [
     {
       "id": "lock_clock",

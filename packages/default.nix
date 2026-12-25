@@ -120,7 +120,6 @@ in
     maestral
     maestral-gui
     manix
-    mission-center
     nautilus
     networkmanager
     networkmanagerapplet
@@ -133,9 +132,7 @@ in
     overskride
     plotinus
     popsicle
-    python3
     quicktype
-    ranger
     ripdrag
     ripgrep
     rumdl
@@ -152,7 +149,10 @@ in
     stable.anytype
     stable.gimp
     stable.grayjay
+    stable.mission-center
     stable.onlyoffice-desktopeditors
+    stable.python3
+    stable.ranger
     stable.spacedrive # "broken: This package is broken"
     superfile
     sushi
