@@ -71,10 +71,12 @@ in
     # bitwarden-desktop # depends electron-39.8.10 which is EOL
     btop
     # calibre
+    cargo
     cargo-nextest
     cargo-update
     cheese
     claude-code
+    clippy
     clipboard-jh
     comma
     delta
@@ -136,7 +138,9 @@ in
     ripdrag
     ripgrep
     rumdl
-    rustup
+    rust-analyzer
+    rustc
+    rustfmt
     screenkey
     shutter
     signal-desktop
@@ -178,5 +182,7 @@ in
 
   environment.sessionVariables = {
     RUMDL_CACHE_DIR = "$HOME/.cache/rumdl";
+    # nixpkgs' rustc sysroot has no std source, which rust-analyzer needs
+    RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
   };
 }
