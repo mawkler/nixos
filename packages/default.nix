@@ -82,8 +82,8 @@ in
     cargo-update
     cheese
     claude-code
-    clippy
     clipboard-jh
+    clippy
     comma
     delta
     discord
@@ -154,7 +154,6 @@ in
     slides
     spicetify-cli
     spotify
-    spotube
     sshfs
     stable.anytype
     stable.gimp
