@@ -24,7 +24,7 @@
   boot.kernelParams = [ "snd-intel-dspcfg.dsp_driver=1" ]; # Add HDMI audio output (not tested)
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/c7b43eff-07b6-4ea5-b3bc-c6841726ce48";
+    device = "/dev/mapper/luks-1b3faff0-cfba-440e-a8d2-23985efe572a";
     fsType = "ext4";
   };
 
