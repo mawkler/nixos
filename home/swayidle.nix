@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  # TODO: DankMaterialShell has this stuff built-in now?
+  # TODO: DMS has this stuff built-in now?
   services.swayidle =
     let
       minutes = 60;

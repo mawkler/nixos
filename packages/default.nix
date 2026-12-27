@@ -10,6 +10,7 @@ in
 {
   imports = [
     # keep-sorted start
+    ./dux
     ./hyprland.nix
     ./interception-tools.nix
     ./jaunte.nix
@@ -55,7 +56,7 @@ in
 
   # Services
   services = {
-    # Required by DankMaterialShell
+    # Required by DMS
     power-profiles-daemon.enable = true;
     upower.enable = true;
 

@@ -53,7 +53,7 @@ let
   });
 in
 {
-  programs.dank-material-shell.plugins.cast.enable = true;
+  programs.dux-shell.plugins.cast.enable = true;
 
-  home.packages = [ cast-helper ];
+  environment.systemPackages = [ cast-helper ];
 }

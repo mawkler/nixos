@@ -53,9 +53,6 @@
     weave.url = "github:Ataraxy-Labs/weave/v0.7.1";
     weave.flake = false;
 
-    dux.url = "github:duxlabs-dev/dux-shell";
-    dux.inputs.nixpkgs.follows = "nixpkgs";
-
     dms-plugin-registry.url = "github:AvengeMedia/dms-plugin-registry";
     dms-plugin-registry.inputs.nixpkgs.follows = "nixpkgs";
 

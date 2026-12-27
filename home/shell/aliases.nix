@@ -21,9 +21,9 @@ in
   ns = "nix-search";
   noc =
     let
-      dmsSettings = "home/dotfiles/dot-config/DankMaterialShell/settings.json";
+      dmsSettings = "home/dotfiles/dot-config/dms/settings.json";
     in
-    # DankMaterialShell keeps adding new settings on updates
+    # DMS keeps adding new settings on updates
     ''prettier --write ${dmsSettings} && jj commit ${dmsSettings} flake.lock  -m "Update"'';
 
   # Git
