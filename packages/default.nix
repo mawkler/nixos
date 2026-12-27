@@ -45,6 +45,12 @@ in
     kdeconnect.enable = true;
 
     steam.enable = true;
+
+    dux-files = {
+      enable = true;
+      # Keep the daemon running so that `dfiles` opens a window instantly
+      systemd.enable = true;
+    };
   };
 
   # Services

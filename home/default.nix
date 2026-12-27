@@ -15,12 +15,11 @@ in
     # keep-sorted start
     ./agent-skills.nix
     ./agents
-    ./dux-files.nix
     ./ghostty.nix
     ./jj.nix
-    ./oyui
     ./mimeapps.nix
     ./other.nix
+    ./oyui
     ./shell
     # keep-sorted end
   ];
