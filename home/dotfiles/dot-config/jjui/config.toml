@@ -9,7 +9,7 @@ mouse_support = false
 
 # Slightly darker selection than the default "bright black"
 [ui.colors]
-":selected" = { bg = "#4b5263" }
+":selected" = { bg = "#717b93" }
 "annotation:selected" = { bg = "#4b5263" }
 
 [bookmark]
