@@ -40,7 +40,7 @@
 
     nix-servant.url = "github:mawkler/nix-servant";
 
-    # Follows nixpkgs so that it has the same glibc as the graphics drivers
+    # Only used for its home-manager module, the package is from nixpkgs (see `home/hex.nix`)
     hex.url = "github:anomalyco/hex";
     hex.inputs.nixpkgs.follows = "nixpkgs";
     hex.inputs.home-manager.follows = "home-manager";

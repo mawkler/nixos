@@ -1,9 +1,10 @@
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [ inputs.hex.homeManagerModules.hex ];
 
   programs.hex = {
     enable = true;
+    package = pkgs.anomaly-hex; # Cached, unlike the flake's package
     autostart = true;
     installModel = true;
     settings = {
