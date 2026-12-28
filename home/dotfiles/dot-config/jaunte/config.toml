@@ -18,7 +18,15 @@ D = { cmd = "onlyoffice-desktopeditors", app_id = "onlyoffice" }
 "SHIFT + S" = "slack"
 
 [switcher]
-background_opacity = 0.7
-foreground_opacity = 0.9
-numbers = { action = "switch" }
+# background_opacity = 1
+# foreground_opacity = 1
+# numbers = { action = "switch" }
 # theme = "catppuccin-frappe"
+
+[switcher.theme]
+background = "#262933"
+surface = "#15171c"
+accent = "#6b8cff"
+text = "#c4cad8"
+bright = "#eef1f7"
+muted = "#78819a"
