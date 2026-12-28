@@ -22,6 +22,9 @@ bind_super("period", vicinae("/core/search-emojis"))
 -- Hex dictation (see `home/hex.nix`)
 bind_super("apostrophe", hl.dsp.global("anomaly.hex:dictation"))
 
+-- Ghostty dropdown terminal
+bind_super("semicolon", cmd("ghostty +toggle-quick-terminal"))
+
 -- Screenshots
 bind("CTRL + PRINT", cmd("hyprshot --clipboard-only --mode active --mode output"))
 bind("SHIFT + PRINT", cmd("hyprshot --clipboard-only --mode window"))
