@@ -84,6 +84,38 @@ function setup(config)
     exec_shell("jj diff -r " .. id .. " --git | diffnav")
   end, { desc = "diff (diffnav)", key = "d", scope = "revisions" })
 
+  -- Remove the revision's workspaces, including their directories on disk. Skips
+  -- `default` since jj refuses to remove the workspace containing the repo, and
+  -- the current one since jjui is running in it
+  config.action("remove-workspaces", function()
+    local id = context.change_id()
+    if not id then return end
+
+    local out, err = jj(
+      "log", "-r", id, "--no-graph", "--ignore-working-copy", "--color", "never", "-T",
+      'working_copies.filter(|w| !w.current_workspace() && stringify(w.name()) != "default")'
+      .. '.map(|w| stringify(w.name()) ++ "\n").join("")'
+    )
+    if err then
+      flash({ text = err, error = true })
+      return
+    end
+
+    local workspaces = split_lines(out or "")
+    if #workspaces == 0 then
+      flash("No removable workspaces on " .. id)
+      return
+    end
+
+    local remove = "Remove " .. table.concat(workspaces, ", ")
+    if choose({ options = { remove, "Cancel" }, title = "Delete workspace from disk?" }) ~= remove then
+      return
+    end
+
+    jj_async("workspace", "remove", unpack(workspaces))
+    jjui.builtin.revisions.refresh()
+  end, { desc = "remove workspaces", key = "w", scope = "revisions" })
+
   -- In the file details view, split the checked files (or the file under the
   -- cursor) out of the revision without opening the description editor
   -- (`true` as editor keeps the pre-filled description).
